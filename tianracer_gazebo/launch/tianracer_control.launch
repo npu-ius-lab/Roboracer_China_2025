@@ -2,6 +2,8 @@
 
 <launch>
   <arg name="robot_name" default="tianracer"/>
+  <arg name="odom_topic" default="odom"/>
+  <arg name="odom_publish_tf" default="true"/>
   <!-- Load joint controller configurations from YAML file to parameter server -->
   <rosparam file="$(find tianracer_gazebo)/config/tianracer_control.yaml" command="load" ns="$(arg robot_name)"/>
   <!-- load the controllers -->
@@ -24,7 +26,10 @@
       <!-- servo node -->
       <node pkg="tianracer_gazebo" type="transform.py" name="nav_sim" output="screen"/>
       <!-- Allow for Gazebo to broadcast odom -->
-      <node pkg="tianracer_gazebo" name="gazebo_odometry_node" type="gazebo_odometry.py" output="screen"/> 
+      <node pkg="tianracer_gazebo" name="gazebo_odometry_node" type="gazebo_odometry.py" output="screen">
+        <param name="odom_topic" value="$(arg odom_topic)"/>
+        <param name="publish_tf" value="$(arg odom_publish_tf)"/>
+      </node> 
   </group>
   
 

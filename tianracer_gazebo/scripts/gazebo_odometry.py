@@ -19,10 +19,11 @@ import tf2_geometry_msgs
 
 robot_name = rospy.get_param('robot_name', default="tianracer")
 class OdometryNode:
-    # Set publishers
-    pub_odom = rospy.Publisher('odom', Odometry, queue_size=1)
-
     def __init__(self):
+        self.odom_topic = rospy.get_param('~odom_topic', 'odom')
+        self.publish_tf = rospy.get_param('~publish_tf', True)
+        self.pub_odom = rospy.Publisher(self.odom_topic, Odometry, queue_size=1)
+
         # init internals
         self.last_received_pose = Pose()
         self.last_received_pose.orientation.w = 1
@@ -103,18 +104,19 @@ class OdometryNode:
 
         self.pub_odom.publish(odom)
 
-        tf = TransformStamped(
-            header=Header(
-                frame_id=odom.header.frame_id,
-                stamp=odom.header.stamp
-            ),
-            child_frame_id=odom.child_frame_id,
-            transform=Transform(
-                translation=odom.pose.pose.position,
-                rotation=odom.pose.pose.orientation
+        if self.publish_tf:
+            tf = TransformStamped(
+                header=Header(
+                    frame_id=odom.header.frame_id,
+                    stamp=odom.header.stamp
+                ),
+                child_frame_id=odom.child_frame_id,
+                transform=Transform(
+                    translation=odom.pose.pose.position,
+                    rotation=odom.pose.pose.orientation
+                )
             )
-        )
-        self.tf_pub.sendTransform(tf)
+            self.tf_pub.sendTransform(tf)
 
 # Start the node
 if __name__ == '__main__':

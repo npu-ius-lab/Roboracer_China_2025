@@ -188,13 +188,13 @@
       <visualize>true</visualize>
       <topic>__default_topic__</topic>
       <plugin filename="libgazebo_ros_imu_sensor.so" name="imu_plugin">
-        <topicName>imu</topicName>
-        <bodyName>imu</bodyName>
+        <topicName>/${tf_prefix}imu</topicName>
+        <bodyName>${tf_prefix}imu</bodyName>
         <updateRateHZ>100.0</updateRateHZ>
         <gaussianNoise>0.0</gaussianNoise>
         <xyzOffset>0 0 0</xyzOffset>
         <rpyOffset>0 0 0</rpyOffset>
-        <frameName>imu</frameName>
+        <frameName>${tf_prefix}imu</frameName>
       </plugin>
       <pose>0 0 0 0 0 0</pose>
     </sensor>

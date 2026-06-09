@@ -31,7 +31,7 @@
         <param name="gui_publish_rate"          value="50.0"/>
 
         <!-- Remap the laser scan topic -->
-        <remap from="$(arg robot_name)/scan"    to="$(arg robot_name)/$(arg scan_topic)"/>
+        <remap from="scan" to="/$(arg robot_name)/$(arg scan_topic)"/>
 
         <!-- Laser model parameters -->
         <param name="laser_max_range"           value="3.5"/>
