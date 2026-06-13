@@ -2,6 +2,14 @@
 
 <launch>
   <arg name="robot_name" default="tianracer"/>
+  <arg name="vehicle_scale" default="1.0"/>
+  <arg name="command_lag_enabled" default="true"/>
+  <arg name="speed_time_constant" default="0.10"/>
+  <arg name="steering_time_constant" default="0.15"/>
+  <arg name="speed_command_delay" default="0.005"/>
+  <arg name="steering_command_delay" default="0.015"/>
+  <arg name="steering_rate_limit" default="0.00"/>
+  <arg name="steering_deadband" default="0.00"/>
   <!-- Load joint controller configurations from YAML file to parameter server -->
   <rosparam file="$(find tianracer_gazebo)/config/tianracer_control.yaml" command="load" ns="$(arg robot_name)"/>
   <!-- load the controllers -->
@@ -19,7 +27,16 @@
         <remap from="/joint_states" to="/$(arg robot_name)/joint_states"/>
       </node>
       <!-- servo node -->
-      <node pkg="tianracer_gazebo" type="servo_commands.py" name="servo_commands" output="screen"/>
+      <node pkg="tianracer_gazebo" type="servo_commands.py" name="servo_commands" output="screen">
+        <param name="vehicle_scale" value="$(arg vehicle_scale)" />
+        <param name="command_lag/enabled" value="$(arg command_lag_enabled)" />
+        <param name="command_lag/speed_time_constant" value="$(arg speed_time_constant)" />
+        <param name="command_lag/steering_time_constant" value="$(arg steering_time_constant)" />
+        <param name="command_lag/speed_command_delay" value="$(arg speed_command_delay)" />
+        <param name="command_lag/steering_command_delay" value="$(arg steering_command_delay)" />
+        <param name="command_lag/steering_rate_limit" value="$(arg steering_rate_limit)" />
+        <param name="command_lag/steering_deadband" value="$(arg steering_deadband)" />
+      </node>
 
       <!-- servo node -->
       <node pkg="tianracer_gazebo" type="transform.py" name="nav_sim" output="screen"/>

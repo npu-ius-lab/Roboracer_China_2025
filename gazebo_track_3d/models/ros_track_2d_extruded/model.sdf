@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="ros_track_2d_extruded">
+    <static>true</static>
+    <link name="floor_link">
+      <collision name="floor_collision">
+        <geometry><mesh><uri>model://ros_track_2d_extruded/meshes/floor.obj</uri></mesh></geometry>
+      </collision>
+      <visual name="floor_visual">
+        <geometry><mesh><uri>model://ros_track_2d_extruded/meshes/floor.obj</uri></mesh></geometry>
+      </visual>
+    </link>
+    <link name="obstacle_link">
+      <collision name="obstacle_collision">
+        <geometry><mesh><uri>model://ros_track_2d_extruded/meshes/obstacles.obj</uri></mesh></geometry>
+        <surface><contact><collide_bitmask>65535</collide_bitmask></contact></surface>
+      </collision>
+      <visual name="obstacle_visual">
+        <geometry><mesh><uri>model://ros_track_2d_extruded/meshes/obstacles.obj</uri></mesh></geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

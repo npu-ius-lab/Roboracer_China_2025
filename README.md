@@ -1,20 +1,19 @@
-# Roboracer China 2025 — NPU-FSD-TianRacer Team
+# ICRA2026 Roboracer — TianRacer Simulation Code
 
-**2025“申达杯”智能无人系统应用挑战赛 Roboracer China 冠军方案**
+**ICRA2026 Roboracer 比赛 TianRacer 仿真与反应式竞速代码**
 
-本仓库为 **NPU-FSD-TianRacer 战队** 在 *Roboracer China 2025 申达杯* 比赛中的开源代码，包含完整的 ​**TianRacer 仿真环境**​，可用于算法验证、竞速策略开发以及实际演示。原理见方案讲解[视频](https://www.bilibili.com/video/BV19X8bzeEmM/?spm_id_from=333.1387.homepage.video_card.click&vd_source=5d9cf3e3921d7da31c8da8e1fae6b79b)。
+本仓库为 **ICRA2026 Roboracer** 比赛代码，包含 TianRacer 车辆模型、3D 赛道 Gazebo 环境、碰撞复位、圈速/轨迹记录和反应式竞速控制器。
 
-本项目基于 ​**ROS Noetic + Gazebo**​，提供可直接运行的多车仿真、路径规划与竞速控制程序。
-你可以直接运行我们的 baseline，也可以替换控制代码实现自己的竞速策略。
+本项目基于 **ROS Noetic + Gazebo**，可直接启动单车 3D 赛道仿真和 ICRA 反应式 baseline。你可以替换控制代码实现自己的竞速策略。
 
 ---
 
 ## ✨ 功能特性 Features
 
 * 🚗 **TianRacer 赛车 Gazebo 仿真环境**
-* 🛣️ **自动驾驶 / 竞速导航示例代码**
-* ⚙️ **可替换的竞速算法脚本**
-* 🧪 **仿真测试与竞速对比功能**
+* 🛣️ **ICRA2026 3D 赛道与地图**
+* ⚙️ **反应式竞速 baseline 控制器**
+* 🧪 **碰撞复位、圈速统计与轨迹分析**
 
 ---
 
@@ -45,16 +44,20 @@ source devel/setup.bash
 
 ## 🚀 仿真运行 Simulation Run
 
-### **1. 启动 TianRacer 两车仿真环境**
+### **1. 启动 ICRA2026 Roboracer 3D 赛道仿真**
 
 ```bash
-roslaunch tianracer_gazebo demo_sim_two_tianracer.launch
+roslaunch tianracer_gazebo tianracer_track_3d.launch
 ```
 
-### **2. 运行 baseline 算法**
+该启动脚本默认会加载 3D 赛道、地图、车辆模型、碰撞复位/圈速记录节点，并启动 ICRA 反应式 baseline 控制器。
+
+常用可选参数：
 
 ```bash
-rosrun tianracer_navigation use_to_battle_fast1.py
+roslaunch tianracer_gazebo tianracer_track_3d.launch enable_rviz:=true
+roslaunch tianracer_gazebo tianracer_track_3d.launch keyboard_control:=true
+roslaunch tianracer_gazebo tianracer_track_3d.launch enable_reactive_controller:=false
 ```
 
 ---
@@ -64,27 +67,28 @@ rosrun tianracer_navigation use_to_battle_fast1.py
 你可以修改/替换：
 
 ```
-tianracer_navigation/use_to_battle_fast2.py
+tianracer_navigation/script/ICRA_test.py
+tianracer_navigation/param/icra_test_params.yaml
 ```
 
-该脚本为 **用户自定义竞速策略** 的接口示例，你可以在里面加入自己的路径规划、控制、行为预测等算法。
+`ICRA_test.py` 为当前 3D 赛道 baseline 控制器，参数集中在 `icra_test_params.yaml`。你可以在里面调整激光雷达处理、避障、速度和转向策略。
 
-开发完成后运行：
+如需关闭默认控制器并运行自己的节点：
 
 ```bash
-rosrun tianracer_navigation use_to_battle_fast2.py
+roslaunch tianracer_gazebo tianracer_track_3d.launch enable_reactive_controller:=false
+rosrun tianracer_navigation your_controller.py
 ```
 
 ---
 
 ## 🏁 竞速性能对比 Racing Comparison
 
-若你想对比 baseline 与自己的算法：
+默认启动会记录圈速、碰撞次数和每圈轨迹。完成一圈后，轨迹 CSV 和分析图会输出到：
 
-* baseline：`use_to_battle_fast1.py`
-* 自定义：`use_to_battle_fast2.py`
-
-只需分别运行脚本并观察车辆圈速差异、路径轨迹与控制效果。
+```bash
+/tmp/tianracer_trajectories
+```
 
 --
 
@@ -98,10 +102,12 @@ rosrun tianracer_navigation use_to_battle_fast2.py
 
 ```
 Roboracer_China_2025/
+├── gazebo_track_3d/         # ICRA2026 3D 赛道、地图和 Gazebo 模型
 ├── tianracer_gazebo/        # 仿真世界、模型、场景
 ├── tianracer_navigation/    # 控制/导航算法
-│   ├── use_to_battle_fast1.py   # baseline
-│   ├── use_to_battle_fast2.py   # 自定义测试脚本
+│   ├── launch/icra_controller.launch
+│   ├── param/icra_test_params.yaml
+│   └── script/ICRA_test.py      # ICRA baseline
 ├── tianracer_description/   # URDF 车辆模型
 └── README.md
 ```
@@ -114,5 +120,4 @@ Roboracer_China_2025/
 
 本项目由 [**西北工业大学·智能无人系统实验室（NPU-IUS-Lab）FSD-TianRacer 战队**](https://github.com/npu-ius-lab) 开发，用于推动Roboracer无人车竞速的学习与创新。
 特别感谢 [**天之博特（Tianbot）**](https://github.com/tianbot) 的大力支持！
-
 

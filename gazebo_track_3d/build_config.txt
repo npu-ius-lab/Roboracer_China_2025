@@ -1,0 +1,9 @@
+model_name=ros_track_2d_extruded
+resolution=0.040000
+height_m=0.500000
+width_m=20.640000
+depth_m=21.600000
+source_size=1080x1080
+crop_box=0,0,1032,1080
+grid_size=516x540
+rectangles=1070

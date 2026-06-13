@@ -1,0 +1,12 @@
+<launch>
+  <env name="GAZEBO_MODEL_PATH" value="$(env PWD)/gazebo_track_3d/models:$(optenv GAZEBO_MODEL_PATH)" />
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(env PWD)/gazebo_track_3d/worlds/ros_track.world" />
+    <arg name="paused" value="false" />
+    <arg name="use_sim_time" value="true" />
+    <arg name="gui" value="true" />
+    <arg name="headless" value="false" />
+    <arg name="debug" value="false" />
+  </include>
+</launch>

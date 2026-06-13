@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Single Tianracer in gazebo_track_3d/ros_track.world -->
+    <arg name="robot_name" default="tianracer" />
+    <arg name="vehicle_scale" default="1.3" />
+
+    <arg name="paused" default="false" />
+    <arg name="use_sim_time" default="true" />
+    <arg name="gui" default="true" />
+    <arg name="headless" default="false" />
+    <arg name="debug" default="false" />
+
+    <arg name="x_pos" default="0.0" />
+    <arg name="y_pos" default="0.0" />
+    <arg name="z_pos" default="0.2" />
+    <arg name="R_pos" default="0.0" />
+    <arg name="P_pos" default="0.0" />
+    <arg name="Y_pos" default="0.0" />
+
+    <arg name="enable_navigation" default="false" />
+    <arg name="enable_rviz" default="false" />
+    <arg name="enable_reactive_controller" default="true" />
+    <arg name="keyboard_control" default="false" />
+    <arg name="command_lag_enabled" default="true" />
+    <arg name="speed_time_constant" default="0.10" />
+    <arg name="steering_time_constant" default="0.15" />
+    <arg name="speed_command_delay" default="0.005" />
+    <arg name="steering_command_delay" default="0.015" />
+    <arg name="steering_rate_limit" default="0.00" />
+    <arg name="steering_deadband" default="0.00" />
+
+    <arg name="track_dir" default="$(find tianracer_gazebo)/../gazebo_track_3d" />
+    <arg name="track_world" default="$(arg track_dir)/worlds/ros_track.world" />
+    <arg name="track_map" default="$(arg track_dir)/ros_track_map.yaml" />
+
+    <env name="GAZEBO_MODEL_PATH" value="$(arg track_dir)/models:$(optenv GAZEBO_MODEL_PATH)" />
+
+    <node name="map_server" pkg="map_server" type="map_server" ns="$(arg robot_name)" args="$(arg track_map)">
+        <param name="frame_id" value="map" />
+    </node>
+
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="debug" value="$(arg debug)" />
+        <arg name="gui" value="$(arg gui)" />
+        <arg name="paused" value="$(arg paused)" />
+        <arg name="use_sim_time" value="$(arg use_sim_time)" />
+        <arg name="headless" value="$(arg headless)" />
+        <arg name="world_name" value="$(arg track_world)" />
+    </include>
+
+    <group ns="$(arg robot_name)">
+        <param name="robot_description" command="$(find xacro)/xacro '$(find tianracer_gazebo)/urdf/tianracer_run.xacro' prefix:=$(arg robot_name) vehicle_scale:=$(arg vehicle_scale)" />
+        <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
+              args="-urdf -model $(arg robot_name) -param robot_description -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos) -R $(arg R_pos) -P $(arg P_pos) -Y $(arg Y_pos)" />
+    </group>
+
+    <include file="$(find tianracer_gazebo)/launch/tianracer_control.launch">
+        <arg name="robot_name" value="$(arg robot_name)" />
+        <arg name="vehicle_scale" value="$(arg vehicle_scale)" />
+        <arg name="command_lag_enabled" value="$(arg command_lag_enabled)" />
+        <arg name="speed_time_constant" value="$(arg speed_time_constant)" />
+        <arg name="steering_time_constant" value="$(arg steering_time_constant)" />
+        <arg name="speed_command_delay" value="$(arg speed_command_delay)" />
+        <arg name="steering_command_delay" value="$(arg steering_command_delay)" />
+        <arg name="steering_rate_limit" value="$(arg steering_rate_limit)" />
+        <arg name="steering_deadband" value="$(arg steering_deadband)" />
+    </include>
+
+    <include file="$(find tianracer_gazebo)/launch/includes/collision_reset.launch.xml">
+        <arg name="robot_name" value="$(arg robot_name)" />
+        <arg name="x_pos" value="$(arg x_pos)" />
+        <arg name="y_pos" value="$(arg y_pos)" />
+        <arg name="z_pos" value="$(arg z_pos)" />
+        <arg name="R_pos" value="$(arg R_pos)" />
+        <arg name="P_pos" value="$(arg P_pos)" />
+        <arg name="Y_pos" value="$(arg Y_pos)" />
+        <arg name="track_map" value="$(arg track_map)" />
+    </include>
+
+    <include if="$(arg enable_navigation)" file="$(find tianracer_gazebo)/launch/includes/teb_base.launch.xml">
+        <arg name="robot_name" value="$(arg robot_name)" />
+    </include>
+
+    <include if="$(arg enable_navigation)" file="$(find tianracer_gazebo)/launch/includes/amcl.launch.xml">
+        <arg name="robot_name" value="$(arg robot_name)" />
+    </include>
+
+    <include if="$(arg enable_reactive_controller)" file="$(find tianracer_navigation)/launch/icra_controller.launch">
+        <arg name="robot_name" value="$(arg robot_name)" />
+        <arg name="keyboard_control" value="$(arg keyboard_control)" />
+    </include>
+
+    <node if="$(arg enable_rviz)" pkg="rviz" type="rviz" name="rviz" args="-d $(find tianracer_gazebo)/rviz/nav.rviz" />
+</launch>

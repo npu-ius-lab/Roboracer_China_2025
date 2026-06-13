@@ -1,0 +1,38 @@
+<launch>
+    <arg name="robot_name" default="tianracer" />
+    <arg name="node_name" default="icra_test_controller" />
+    <arg name="config_file" default="$(find tianracer_navigation)/param/icra_test_params.yaml" />
+    <arg name="scan_topic" default="/$(arg robot_name)/scan" />
+    <arg name="drive_topic" default="/$(arg robot_name)/ackermann_cmd_stamped" />
+    <arg name="drive_unstamped_topic" default="/$(arg robot_name)/ackermann_cmd" />
+    <arg name="sim_drive_topic" default="$(arg drive_topic)" />
+    <arg name="real_drive_topic" default="$(arg drive_unstamped_topic)" />
+    <arg name="collision_stop_topic" default="/$(arg robot_name)/collision_stop" />
+    <arg name="front_scan_topic" default="/front_scan" />
+    <arg name="marker_topic" default="/arrow_marker" />
+    <arg name="marker_frame" default="$(arg robot_name)/laser" />
+    <arg name="keyboard_control" default="true" />
+    <arg name="publish_real_ackermann" default="true" />
+    <arg name="publish_sim_ackermann" default="true" />
+
+    <node
+        pkg="tianracer_navigation"
+        type="ICRA_test.py"
+        name="$(arg node_name)"
+        output="screen"
+        respawn="false">
+        <rosparam command="load" file="$(arg config_file)" />
+        <param name="topics/scan" value="$(arg scan_topic)" />
+        <param name="topics/drive" value="$(arg drive_topic)" />
+        <param name="topics/drive_unstamped" value="$(arg drive_unstamped_topic)" />
+        <param name="topics/sim_drive" value="$(arg sim_drive_topic)" />
+        <param name="topics/real_drive" value="$(arg real_drive_topic)" />
+        <param name="topics/publish_real_ackermann" value="$(arg publish_real_ackermann)" />
+        <param name="topics/publish_sim_ackermann" value="$(arg publish_sim_ackermann)" />
+        <param name="topics/collision_stop" value="$(arg collision_stop_topic)" />
+        <param name="topics/front_scan" value="$(arg front_scan_topic)" />
+        <param name="topics/marker" value="$(arg marker_topic)" />
+        <param name="frames/marker" value="$(arg marker_frame)" />
+        <param name="keyboard/enabled" value="$(arg keyboard_control)" />
+    </node>
+</launch>

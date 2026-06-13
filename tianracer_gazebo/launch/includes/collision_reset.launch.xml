@@ -1,0 +1,30 @@
+<launch>
+    <arg name="robot_name" />
+    <arg name="x_pos" default="0.0" />
+    <arg name="y_pos" default="0.0" />
+    <arg name="z_pos" default="0.0" />
+    <arg name="R_pos" default="0.0" />
+    <arg name="P_pos" default="0.0" />
+    <arg name="Y_pos" default="0.0" />
+    <arg name="enable_race_monitor" default="true" />
+    <arg name="track_map" default="" />
+    <arg name="trajectory_output_dir" default="/tmp/tianracer_trajectories" />
+
+    <node pkg="tianracer_gazebo" type="collision_reset.py" name="collision_reset" ns="$(arg robot_name)" output="screen">
+        <param name="model_name" value="$(arg robot_name)" />
+        <param name="initial_x" value="$(arg x_pos)" />
+        <param name="initial_y" value="$(arg y_pos)" />
+        <param name="initial_z" value="$(arg z_pos)" />
+        <param name="initial_roll" value="$(arg R_pos)" />
+        <param name="initial_pitch" value="$(arg P_pos)" />
+        <param name="initial_yaw" value="$(arg Y_pos)" />
+    </node>
+
+    <node if="$(arg enable_race_monitor)" pkg="tianracer_gazebo" type="reactive_race_monitor.py"
+          name="reactive_race_monitor" ns="$(arg robot_name)" output="screen">
+        <param name="model_name" value="$(arg robot_name)" />
+        <param name="map_yaml" value="$(arg track_map)" />
+        <param name="output_dir" value="$(arg trajectory_output_dir)" />
+        <param name="analysis_script" value="$(find tianracer_gazebo)/scripts/analyze_race_trajectory.py" />
+    </node>
+</launch>

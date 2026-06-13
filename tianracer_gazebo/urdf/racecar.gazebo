@@ -59,6 +59,21 @@
     <material>Gazebo/LightGray</material>
   </gazebo>
 
+  <gazebo reference="${tf_prefix}collision_guard">
+    <sensor type="contact" name="collision_guard_sensor">
+      <always_on>true</always_on>
+      <update_rate>50.0</update_rate>
+      <contact>
+        <collision>collision_guard_collision</collision>
+      </contact>
+      <plugin name="collision_guard_bumper" filename="libgazebo_ros_bumper.so">
+        <robotNamespace>/${tf_prefix}</robotNamespace>
+        <bumperTopicName>bumper_states</bumperTopicName>
+        <frameName>${tf_prefix}base_link</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
 
   <!-- Gazebo Plugins -->
   <gazebo>
@@ -74,7 +89,7 @@
 
   <gazebo reference="${tf_prefix}laser">
     <sensor type="ray" name="hokuyo_sensor">
-      <pose>0 0 0.0124 0 0 0</pose>
+      <pose>0 0 ${0.0124 * vehicle_scale} 0 0 0</pose>
       <visualize>false</visualize>
       <update_rate>40</update_rate>
       <ray>

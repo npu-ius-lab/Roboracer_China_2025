@@ -8,8 +8,10 @@ project(tianracer_navigation)
 ## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
 ## is used, also find other catkin packages
 find_package(catkin REQUIRED COMPONENTS
+  ackermann_msgs
   geometry_msgs
   move_base
+  sensor_msgs
   tf
   roscpp
   rospy

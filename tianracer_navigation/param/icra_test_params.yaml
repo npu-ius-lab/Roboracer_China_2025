@@ -1,0 +1,112 @@
+topics:
+  scan: /tianracer/scan
+  drive: /tianracer/ackermann_cmd_stamped
+  drive_unstamped: /tianracer/ackermann_cmd
+  real_drive: /tianracer/ackermann_cmd
+  sim_drive: /tianracer/ackermann_cmd_stamped
+  publish_real_ackermann: true
+  publish_sim_ackermann: true
+  collision_stop: /tianracer/collision_stop
+  front_scan: /front_scan
+  marker: /arrow_marker
+
+frames:
+  marker: tianracer/laser
+
+debug:
+  publish_front_scan: true
+  publish_marker: true
+  print_runtime: true
+
+keyboard:
+  enabled: true
+  manual_speed: 1.0
+  manual_steering_angle: 0.35
+
+scan:
+  start_angle_deg: -89
+  end_angle_deg: 91
+  search_min_index: 20
+  search_max_index: 160
+  center_index: 90
+  straight_window_start: 80
+  straight_window_end: 100
+  straight_index_min: 75
+  straight_index_max: 105
+
+thresholds:
+  dir_detect: 2.5
+  obs_detect: 5.0
+  obs_jump: 0.5
+  turn_jump: 0.5
+  min_obstacle_size: 2
+  obstacle_variance: -1.0
+  anomalous_angle_range: 2
+  close_narrow_gaps: true
+  narrow_gap_max_width: 12
+  candidate_space_min: 18
+  overtake_space_min: 30
+  dynamic_intensity_gap: 5.0
+  boundary_ratio: 3.0
+
+geometry:
+  direction_bias_offset: 2
+  edge_compensation_gain: 5.0
+  edge_compensation_threshold: 1.0
+  obstacle_inflation_ref_distance: 4.0
+  obstacle_inflation_limit: 10.0
+  branch_center_weight: 1.0
+  branch_continuity_weight: 0.7
+
+steering:
+  p_default: 1.1
+  p_turn: 1.5
+  p_transition: 0.8
+  d_default: 0.2
+  d_boundary: 0.5
+  limit_rad: 0.78539816339
+  turn_rate_default: 1.0
+  turn_rate_turn: 0.8
+  turn_rate_hidden_init: 1.2
+  turn_rate_hidden_growth: 1.2
+  turn_rate_hidden_max: 2.5
+
+speed:
+  base_speed: 2.65
+  exp_gain: 0.3
+  exp_offset: 0.7
+  angle_clip: 0.5
+  initial_straight_rate: 1.1
+  straight_rate_gain: 1.08
+  turn_rate: 1.0
+  hidden_rate_init: 0.9
+  hidden_rate_decay: 0.9
+  hidden_rate_min: 0.5
+  follow_speed_limit: 2.0
+  straight_mean_mid: 7.0
+  straight_mean_far: 8.0
+  straight_mean_very_far: 11.0
+  straight_speed_limit_default: 2.0
+  straight_speed_limit_mid: 2.2
+  straight_speed_limit_far: 2.5
+  straight_speed_limit_very_far: 3.0
+  straight_space_keep_threshold: 20
+
+blending:
+  angle_term_floor: 0.7
+  lateral_term_gain_default: 0.02
+  lateral_term_gain_boundary: 0.05
+  zero_dir_lateral_term_gain_default: 0.05
+  zero_dir_lateral_term_gain_boundary: 0.1
+
+safety:
+  front_half_width: 12
+  side_inner_index: 20
+  side_outer_index: 75
+  caution_distance: 2.2
+  critical_distance: 1.1
+  side_wall_distance: 0.7
+  critical_steering_rad: 0.38
+  min_speed: 1.35
+  curve_speed_limit: 2.5
+  straight_speed_limit: 3.8
