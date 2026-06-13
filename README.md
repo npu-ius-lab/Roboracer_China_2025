@@ -92,12 +92,6 @@ rosrun tianracer_navigation your_controller.py
 
 --
 
-## 📷 仿真环境展示
-
-![TianRacer Simulation Environment](env.png)
-
----
-
 ## 📂 项目结构 Project Structure
 
 ```
@@ -111,10 +105,6 @@ Roboracer_China_2025/
 ├── tianracer_description/   # URDF 车辆模型
 └── README.md
 ```
-
-## 调试Debug
-由于反应式算法需要大量逻辑判断，人为定义规则处理大量corner case。通过发布车辆前进方向，并利用Rviz进行可视化可以辅助调试。
-![TianRacer debug demo](debug.png)
 
 ## 🤝 致谢 Acknowledgment
 
